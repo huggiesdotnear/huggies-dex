@@ -9,8 +9,10 @@ export default defineConfig({
   },
   // ==========
   output: {
-    inlineScripts: true,
-    inlineStyles: true,
+    filename: {
+      js: '[name].js',
+      css: '[name].css'
+    }
   },
   // ==========
 });
