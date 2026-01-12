@@ -2,10 +2,17 @@ import { mount } from "svelte";
 import App from "./App.svelte";
 import "./css/main.css";
 
-const app = mount(App, {
-  // target: document.body,
-  // or use my index.html template
-  target: document.getElementById("root")!,
-});
+function start() {
+  const target = document.getElementById("root");
+  if (!target) {
+    console.error("Mount target #root not found");
+    return;
+  }
+  mount(App, { target });
+}
 
-export default app;
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start);
+} else {
+  start();
+}

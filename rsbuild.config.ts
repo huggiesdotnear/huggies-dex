@@ -7,8 +7,10 @@ export default defineConfig({
   html: {
     template: "./public/index.html",
   },
-  // output: {
-  //   inlineScripts: true,
-  //   inlineStyles: true,
-  // },
+  // ==========
+  output: {
+    inlineScripts: true,
+    inlineStyles: true,
+  },
+  // ==========
 });
