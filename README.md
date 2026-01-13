@@ -20,10 +20,17 @@ bunx prettier . --write
 bunx prettier . --check
 ```
 
-bndl
+other
 ```sh
+# bndl
 makebndl "dist/index.html:html" "dist/manifest.json:json" "dist/sw.js:js" "dist/static/css/*.css:css" "dist/static/js/*.js:js" "dist/static/js/**/*.js:js" "dist/static/js/**/*.txt:txt" "dist/*.svg:svg" -o dist.bndl
+
+# w3
+w3 space use TEMP
+w3 up dist
 ```
+
+
 
 ---
 
