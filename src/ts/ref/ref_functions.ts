@@ -19,6 +19,10 @@ interface ref_args_params_interface {
   token_id: string;
   amount: string;
   deposit: string;
+  token_in: string;
+  amount_in: string;
+  token_out: string;
+  min_amount_out: string;
 }
 // ================================================
 // ref_get_number_of_pools_function
@@ -146,6 +150,21 @@ export async function ref_storage_deposit_function(
   });
   console.log(result);
   return result;
+}
+// ================================================
+// ref_get_return_function
+export async function ref_get_return_function(
+  pool_id: ref_args_params_interface["pool_id"],
+  token_in: ref_args_params_interface["token_in"],
+  amount_in: ref_args_params_interface["amount_in"],
+  token_out: ref_args_params_interface["token_out"],
+): Promise<number> {
+  const result = await nearClient().view({
+    contractId: ref_contractId_for_network(),
+    methodName: ref_exchange_methods_const.get_return,
+    args: {"pool_id": pool_id, "token_in": token_in, "amount_in": amount_in, "token_out": token_out},
+  });
+  return result as number;
 }
 // ================================================
 // ================================================
