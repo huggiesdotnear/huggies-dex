@@ -28,6 +28,10 @@ makebndl "dist/index.html:html" "dist/manifest.json:json" "dist/sw.js:js" "dist/
 # w3
 w3 space use TEMP
 w3 up dist
+
+# netlify
+netlify deploy
+netlify deploy --prod
 ```
 
 

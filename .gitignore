@@ -36,3 +36,6 @@ dist/
 /build
 
 # other
+
+# Local Netlify folder
+.netlify
