@@ -158,13 +158,13 @@ export async function ref_get_return_function(
   token_in: ref_args_params_interface["token_in"],
   amount_in: ref_args_params_interface["amount_in"],
   token_out: ref_args_params_interface["token_out"],
-): Promise<number> {
+): Promise<string> {
   const result = await nearClient().view({
     contractId: ref_contractId_for_network(),
     methodName: ref_exchange_methods_const.get_return,
     args: {"pool_id": pool_id, "token_in": token_in, "amount_in": amount_in, "token_out": token_out},
   });
-  return result as number;
+  return result as string;
 }
 // ================================================
 // ================================================

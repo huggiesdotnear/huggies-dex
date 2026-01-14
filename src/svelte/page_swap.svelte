@@ -119,7 +119,10 @@
   <!--  -->
   <COMPONENT_SWAP_POOL_LINK />
   <!--  -->
-  <COMPONENT_SWAP_SWAP/>
+  <COMPONENT_SWAP_SWAP
+      {pool_id}
+      {token_account_ids}
+      />
   <!--  -->
   <COMPONENT_SWAP_POOL_INFO_CARD
     {pool_id}
