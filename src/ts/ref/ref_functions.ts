@@ -3,7 +3,11 @@
 import { nearClient } from "../fastintear/createNearClient";
 import { ref_exchange_methods_const } from "@sleet-js/ref-exchange-methods-const";
 import { ref_contractId_for_network } from "./ref_const";
-import type { REF_GET_POOL_TYPE, REF_GET_DEPOSITS_TYPE, STORAGE_BALANCE_OF_RESPONSE_TYPE } from "./ref_types";
+import type {
+  REF_GET_POOL_TYPE,
+  REF_GET_DEPOSITS_TYPE,
+  STORAGE_BALANCE_OF_RESPONSE_TYPE,
+} from "./ref_types";
 import {
   REF_GET_POOL_TYPE_Z_CONST,
   REF_GET_POOLS_TYPE_Z_CONST,
@@ -23,6 +27,7 @@ interface ref_args_params_interface {
   amount_in: string;
   token_out: string;
   min_amount_out: string;
+  referral_id: string;
 }
 // ================================================
 // ref_get_number_of_pools_function
@@ -162,9 +167,49 @@ export async function ref_get_return_function(
   const result = await nearClient().view({
     contractId: ref_contractId_for_network(),
     methodName: ref_exchange_methods_const.get_return,
-    args: {"pool_id": pool_id, "token_in": token_in, "amount_in": amount_in, "token_out": token_out},
+    args: {
+      pool_id: pool_id,
+      token_in: token_in,
+      amount_in: amount_in,
+      token_out: token_out,
+    },
   });
   return result as string;
+}
+// ================================================
+// ref_swap_function
+export async function ref_swap_function(
+  pool_id: ref_args_params_interface["pool_id"],
+  token_in: ref_args_params_interface["token_in"],
+  amount_in: ref_args_params_interface["amount_in"],
+  token_out: ref_args_params_interface["token_out"],
+  min_amount_out: ref_args_params_interface["min_amount_out"],
+  referral_id: ref_args_params_interface["referral_id"],
+) {
+  const result = await nearClient().sendTx({
+    receiverId: ref_contractId_for_network(),
+    actions: [
+      nearClient().actions.functionCall({
+        methodName: ref_exchange_methods_const.withdraw,
+        args: {
+          actions: [
+            {
+              pool_id: pool_id,
+              token_in: token_in,
+              amount_in: amount_in,
+              token_out: token_out,
+              min_amount_out: min_amount_out,
+            },
+          ],
+          referral_id: referral_id
+        },
+        gas: "30000000000000", // 30 TGas
+        deposit: "1",
+      }),
+    ],
+  });
+  console.log(result);
+  return result;
 }
 // ================================================
 // ================================================
