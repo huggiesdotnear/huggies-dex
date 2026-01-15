@@ -62,6 +62,7 @@
     margin: 2px;
     display: flex;
     padding: 5px;
+    box-sizing: border-box;
   }
   p {
     text-align: left;

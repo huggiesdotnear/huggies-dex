@@ -3,14 +3,10 @@
   // ===========================================
   let { pool_id, token_account_ids } = $props();
   let token_in: string = $derived(token_account_ids?.[1]);
-  let amount_in: string = "100";
+  let amount_in: string = $state("0");
+  let min_amount_out: string = $state("0");
   let token_out: string = $derived(token_account_ids?.[0]);
   // ===========================================
-  console.log("=========== details =========")
-  console.log("pool_id", pool_id)
-  console.log("token_in", token_in)
-  console.log("amount_in", amount_in)
-  console.log("token_out", token_out)
   // ===========================================
   async function get_return() {
     console.log("=========== get_return =========")
@@ -27,9 +23,12 @@
     );
     console.log("================================")
     console.log("swap component get return resilts",return_results)
+    min_amount_out = return_results;
     console.log("================================")
+    return return_results as string;
   }
-  get_return()
+  get_return();
+  // setInterval(get_return, 10_000);
 </script>
 
 <!--  -->
@@ -37,10 +36,30 @@
 
 <!-- COMPONENT_SWAP_SWAP -->
 <div>
-  <p></p>
-  SWAP COMPONENT COMING SOON!
-  <p></p>
+  <p>SELL {token_in}</p>
+  <input type="text" bind:value={amount_in} required />
+  <p>BUY {token_out}</p>
+  <input type="number" bind:value={min_amount_out} required />
 </div>
 
 <!--  -->
 <!--  -->
+
+<style>
+    div {
+        background-color: white;
+        color: #474747;
+        margin: 10px;
+        width: 500px;
+        max-width: 90vw;
+        text-align: left;
+        padding: 3px;
+        box-sizing: border-box;
+    }
+    input {
+        width: 100%;
+        font-size: 20px;
+        font-family: Arial, Helvetica, sans-serif;
+        box-sizing: border-box;
+    }
+</style>

@@ -60,6 +60,6 @@ console.log("pool_id", pool_id)
 console.log("token_in", token_in)
 console.log("amount_in", amount_in)
 console.log("token_out", token_out)
-const get_return = await ref_get_return_function(pool_id, token_in, amount_in, token_out)
+const get_return: string = await ref_get_return_function(pool_id, token_in, amount_in, token_out)
 console.log("get_return from test file:", get_return)
 console.log("==========================================================");
