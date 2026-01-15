@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { ref_get_return_function, ref_swap_function } from "../../ts/ref/ref_functions";
+  import {
+    ref_get_return_function,
+    ref_swap_function,
+  } from "../../ts/ref/ref_functions";
   import { ArrowDownUp } from "@lucide/svelte";
   import { DEFAULT_REFERRAL_ID } from "../../ts/app_consts";
   // ===========================================
@@ -8,7 +11,7 @@
   let amount_in: string = $state("0");
   let token_out: string = $derived(token_account_ids?.[0]);
   let min_amount_out: string = $state("0");
-  let referral_id: string = DEFAULT_REFERRAL_ID()
+  let referral_id: string = DEFAULT_REFERRAL_ID();
   // ===========================================
   // ===========================================
   // Rotates token_in and token_out by swapping their values
@@ -27,6 +30,12 @@
     const rotated = rotateTokens(token_in, token_out);
     token_in = rotated.token_in;
     token_out = rotated.token_out;
+  }
+  // Function to handle amount input changes
+  function handleAmountInChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    amount_in = target.value;
+    min_amount_out = "0"; // Reset min_amount_out when amount_in changes
   }
   // ===========================================
   // ===========================================
@@ -66,7 +75,7 @@
       amount_in,
       token_out,
       min_amount_out,
-      referral_id
+      referral_id,
     );
     console.log("================================");
     console.log("swap component swap results", swap_results);
@@ -79,14 +88,22 @@
 
 <!-- COMPONENT_SWAP_SWAP -->
 <div>
-  <p>TOKEN IN<br/>{token_in}</p>
-  <input type="text" inputmode="numeric" pattern="[0-9]*" bind:value={amount_in} />
+  <p>TOKEN IN<br />{token_in}</p>
+  <input
+    type="text"
+    inputmode="numeric"
+    pattern="[0-9]*"
+    oninput={handleAmountInChange}
+    value={amount_in}
+  />
   <button onclick={onRotateClick}><ArrowDownUp /></button>
-  <p>TOKEN OUT<br/>{token_out}</p>
-  <input type="number" bind:value={min_amount_out} disabled/>
+  <p>TOKEN OUT<br />{token_out}</p>
+  <input type="number" bind:value={min_amount_out} disabled />
   <button onclick={get_return}>GET SWAP QUOTE</button>
   <button onclick={swap_tx}>EXECUTE SWAP</button>
-  <p style="text-align: center; font-size: 10px;">RHEA INNER BALANCE SWAPPING</p>
+  <p style="text-align: center; font-size: 10px;">
+    RHEA INNER BALANCE SWAPPING
+  </p>
 </div>
 
 <!--  -->
