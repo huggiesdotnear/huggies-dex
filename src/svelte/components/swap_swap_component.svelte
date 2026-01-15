@@ -31,7 +31,7 @@
   // ===========================================
   // ===========================================
   async function get_return() {
-    console.log("=========== get_return =========");
+    console.log("=========== get_return details =========");
     console.log("pool_id", pool_id);
     console.log("token_in", token_in);
     console.log("amount_in", amount_in);
@@ -54,7 +54,7 @@
   // ===========================================
   // ===========================================
   async function swap_tx() {
-    console.log("=========== get_return =========");
+    console.log("=========== swap details =========");
     console.log("pool_id", pool_id);
     console.log("token_in", token_in);
     console.log("amount_in", amount_in);
