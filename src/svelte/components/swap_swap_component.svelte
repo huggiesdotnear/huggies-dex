@@ -79,10 +79,10 @@
 
 <!-- COMPONENT_SWAP_SWAP -->
 <div>
-  <p>TOKEN IN {token_in}</p>
+  <p>TOKEN IN<br/>{token_in}</p>
   <input type="text" bind:value={amount_in} />
   <button onclick={onRotateClick}><ArrowDownUp /></button>
-  <p>TOKEN OUT {token_out}</p>
+  <p>TOKEN OUT<br/>{token_out}</p>
   <input type="number" bind:value={min_amount_out} />
   <button onclick={get_return}>GET SWAP QUOTE</button>
   <button onclick={swap_tx}>EXECUTE SWAP</button>

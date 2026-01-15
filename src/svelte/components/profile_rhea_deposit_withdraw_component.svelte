@@ -6,9 +6,9 @@
   import { ref_withdraw_function } from "../../ts/ref/ref_functions";
   import { ref_contractId_for_network } from "../../ts/ref/ref_const";
   // import { get_nearClient_accountId } from "../../ts/fastintear/accountId";
-  import { DEFAULT_TOKEN_ID } from "../../ts/app_consts";
+  import { WRAP_TOKEN_ID } from "../../ts/app_consts";
   // ================================================================
-  let token_id = DEFAULT_TOKEN_ID();
+  let token_id = WRAP_TOKEN_ID();
   let amount: string;
   let receiver_id = ref_contractId_for_network();
   let msg = "";
