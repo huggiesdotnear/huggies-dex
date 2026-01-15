@@ -9,6 +9,7 @@ export default defineConfig({
   },
   // ==========
   output: {
+    sourceMap: true,
     filename: {
       js: '[name].js',
       css: '[name].css'

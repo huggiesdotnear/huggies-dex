@@ -9,7 +9,7 @@ import {
   ref_storage_balance_of_function,
   ref_get_return_function,
 } from "./ref/ref_functions";
-import { DEFAULT_POOL_ID } from "./app_consts";
+// import { DEFAULT_POOL_ID } from "./app_consts";
 // ===================================
 console.log("==========================================================");
 console.log("THIS IS TO TEST THE RIGHT STUFF IS BEING USED FOR NETWORK");
