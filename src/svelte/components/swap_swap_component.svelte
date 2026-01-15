@@ -80,10 +80,10 @@
 <!-- COMPONENT_SWAP_SWAP -->
 <div>
   <p>TOKEN IN<br/>{token_in}</p>
-  <input type="text" bind:value={amount_in} />
+  <input type="text" inputmode="numeric" pattern="[0-9]*" bind:value={amount_in} />
   <button onclick={onRotateClick}><ArrowDownUp /></button>
   <p>TOKEN OUT<br/>{token_out}</p>
-  <input type="number" bind:value={min_amount_out} />
+  <input type="number" bind:value={min_amount_out} disabled/>
   <button onclick={get_return}>GET SWAP QUOTE</button>
   <button onclick={swap_tx}>EXECUTE SWAP</button>
   <p style="text-align: center; font-size: 10px;">RHEA INNER BALANCE SWAPPING</p>
