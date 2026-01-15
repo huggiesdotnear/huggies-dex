@@ -190,7 +190,7 @@ export async function ref_swap_function(
     receiverId: ref_contractId_for_network(),
     actions: [
       nearClient().actions.functionCall({
-        methodName: ref_exchange_methods_const.withdraw,
+        methodName: ref_exchange_methods_const.swap,
         args: {
           actions: [
             {
