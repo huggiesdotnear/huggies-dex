@@ -86,6 +86,7 @@
   <input type="number" bind:value={min_amount_out} />
   <button onclick={get_return}>GET SWAP QUOTE</button>
   <button onclick={swap_tx}>EXECUTE SWAP</button>
+  <p style="text-align: center; font-size: 10px;">RHEA INNER BALANCE SWAPPING</p>
 </div>
 
 <!--  -->

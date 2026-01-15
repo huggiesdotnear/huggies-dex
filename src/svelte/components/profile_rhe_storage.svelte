@@ -13,7 +13,11 @@
 <!-- COMPONENT_RHEA_STORAGE -->
 <div>
   <h4>RHEA STORAGE</h4>
-  <p>(click to make storgae deposit tx)</p>
+  <p>
+      (click to make storgae deposit tx)
+      <br/>
+      (only needs to be done once)
+  </p>
   <button on:click={minium_deposit}>STORAGE DEPOSIT</button>
 </div>
 
