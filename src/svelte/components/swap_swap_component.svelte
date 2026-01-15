@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ref_get_return_function } from "../../ts/ref/ref_functions";
+  import { ArrowDownUp } from "@lucide/svelte";
   // ===========================================
   let { pool_id, token_account_ids } = $props();
   let token_in: string = $derived(token_account_ids?.[1]);
@@ -8,26 +9,45 @@
   let token_out: string = $derived(token_account_ids?.[0]);
   // ===========================================
   // ===========================================
+  // Rotates token_in and token_out by swapping their values
+  function rotateTokens(
+    currentTokenIn: string,
+    currentTokenOut: string,
+  ): { token_in: string; token_out: string } {
+    // Return a new object with values swapped
+    return {
+      token_in: currentTokenOut,
+      token_out: currentTokenIn,
+    };
+  }
+  // Click handler: swap the current values and reassign
+  function onRotateClick() {
+    const rotated = rotateTokens(token_in, token_out);
+    token_in = rotated.token_in;
+    token_out = rotated.token_out;
+  }
+  // ===========================================
+  // ===========================================
   async function get_return() {
-    console.log("=========== get_return =========")
-    console.log("pool_id", pool_id)
-    console.log("token_in", token_in)
-    console.log("amount_in", amount_in)
-    console.log("token_out", token_out)
-    console.log("================================")
-    const return_results =  await ref_get_return_function(
+    console.log("=========== get_return =========");
+    console.log("pool_id", pool_id);
+    console.log("token_in", token_in);
+    console.log("amount_in", amount_in);
+    console.log("token_out", token_out);
+    console.log("================================");
+    const return_results = await ref_get_return_function(
       pool_id,
       token_in,
       amount_in,
       token_out,
     );
-    console.log("================================")
-    console.log("swap component get return resilts",return_results)
+    console.log("================================");
+    console.log("swap component get return resilts", return_results);
     min_amount_out = return_results;
-    console.log("================================")
+    console.log("================================");
     return return_results as string;
   }
-  get_return();
+  // get_return();
   // setInterval(get_return, 10_000);
 </script>
 
@@ -36,30 +56,39 @@
 
 <!-- COMPONENT_SWAP_SWAP -->
 <div>
-  <p>SELL {token_in}</p>
-  <input type="text" bind:value={amount_in} required />
-  <p>BUY {token_out}</p>
-  <input type="number" bind:value={min_amount_out} required />
+  <p>TOKEN IN {token_in}</p>
+  <input type="text" bind:value={amount_in} />
+  <button onclick={onRotateClick}><ArrowDownUp /></button>
+  <p>TOKEN OUT {token_out}</p>
+  <input type="number" bind:value={min_amount_out} />
+  <button onclick={get_return}>GET SWAP QUOTE</button>
+  <button>EXECUTE SWAP</button>
 </div>
 
 <!--  -->
 <!--  -->
 
 <style>
-    div {
-        background-color: white;
-        color: #474747;
-        margin: 10px;
-        width: 500px;
-        max-width: 90vw;
-        text-align: left;
-        padding: 3px;
-        box-sizing: border-box;
-    }
-    input {
-        width: 100%;
-        font-size: 20px;
-        font-family: Arial, Helvetica, sans-serif;
-        box-sizing: border-box;
-    }
+  div {
+    background-color: white;
+    color: #474747;
+    margin: 10px;
+    width: 500px;
+    max-width: 90vw;
+    text-align: left;
+    padding: 3px;
+    box-sizing: border-box;
+  }
+  input {
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+  }
+  button,
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 2px;
+    margin: 2px;
+  }
 </style>
