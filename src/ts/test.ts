@@ -7,7 +7,9 @@ import {
   ref_get_deposits_function,
   ref_get_pool_function,
   ref_storage_balance_of_function,
+  ref_get_return_function,
 } from "./ref/ref_functions";
+import { DEFAULT_POOL_ID } from "./app_consts";
 // ===================================
 console.log("==========================================================");
 console.log("THIS IS TO TEST THE RIGHT STUFF IS BEING USED FOR NETWORK");
@@ -47,4 +49,17 @@ const accountId = get_nearClient_accountId()
 console.log(accountId)
 const storage_balance = await ref_storage_balance_of_function(accountId)
 console.log("STORAGE BALANCE:", storage_balance.available, storage_balance.total)
+console.log("==========================================================");
+console.log("================== test get return on testnet ==================");
+let pool_id: number = 2459;
+let token_in: string = "wrap.testnet";
+let amount_in: string = "100";
+let token_out: string = "shit-237.factory.v10.meme-cooking.testnet";
+console.log("=========== details =========")
+console.log("pool_id", pool_id)
+console.log("token_in", token_in)
+console.log("amount_in", amount_in)
+console.log("token_out", token_out)
+const get_return = await ref_get_return_function(pool_id, token_in, amount_in, token_out)
+console.log("get_return from test file:", get_return)
 console.log("==========================================================");
