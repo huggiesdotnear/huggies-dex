@@ -3,6 +3,7 @@ import { createRouter } from "sv-router";
 // PAGES
 import HOME_PAGE from "../svelte/page_home.svelte";
 import SWAP_PAGE from "../svelte/page_swap.svelte";
+import STREAM_PAGE from "../svelte/page_stream.svelte";
 import POOLS_PAGE from "../svelte/page_pools.svelte";
 import POOL_PAGE from "../svelte/page_pool.svelte";
 import USER_PAGE from "../svelte/page_user.svelte";
@@ -21,6 +22,7 @@ export const ROUTES = {
   home: "/",
   all: "*",
   swap: "/swap/:pool_id",
+  stream: "/stream",
   nav: "/nav",
   trader: "/trader/:account_id",
   user_route: "/user/route",
@@ -38,6 +40,7 @@ export const { p, navigate, isActive, route } = createRouter({
   [ROUTES.home]: HOME_PAGE,
   [ROUTES.all]: HOME_PAGE,
   [ROUTES.swap]: SWAP_PAGE,
+  [ROUTES.stream]: STREAM_PAGE,
   [ROUTES.pools]: POOLS_PAGE,
   [ROUTES.pool]: POOL_PAGE,
   [ROUTES.trader]: USER_PAGE,
