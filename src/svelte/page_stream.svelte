@@ -80,7 +80,12 @@
   <div class="messages">
     {#each messages as msg}
       <div class="message">
-        <p>{msg.balance_changes}</p>
+        <p>BALANCE CHANGES:</p>
+        <ul>
+          {#each Object.entries(msg.balance_changes) as [token, amount]}
+            <li>{token}: {amount}</li>
+          {/each}
+        </ul>
         <p>TRADER: {msg.trader}</p>
       </div>
     {/each}
@@ -104,12 +109,17 @@
 <!-- =========================================== -->
 
 <style>
+  .messages {
+    text-align: left;
+  }
   .message {
-    border: 1px solid #ccc;
+    background-color: white;
+    color: #474747;
     margin: 5px;
     width: 500px;
     max-width: 90vw;
     box-sizing: border-box;
+    padding: 5px;
     line-break: anywhere;
   }
 </style>
