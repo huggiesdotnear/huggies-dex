@@ -95,9 +95,9 @@
     <button on:click={connect} disabled={isConnected}>
       {isConnected ? "CONNECTED" : "START STREAM"}
     </button>
-
+    <br />
     <button on:click={disconnect} disabled={!isConnected}>STOP STREAM</button>
-
+    <br />
     <button on:click={clearMessages} disabled={messages.length === 0}>
       CLEAR MESSAGES
     </button>
