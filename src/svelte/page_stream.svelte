@@ -17,15 +17,19 @@
     };
 
     socket.onmessage = (event) => {
-      console.log("=====================");
-      console.log(event.data);
-      console.log("=====================");
+      // console.log("=====================");
+      // console.log(event.data);
+      // console.log("=====================");
 
       try {
         // event.data is a string like: "[{...}]"
         const parsed = JSON.parse(String(event.data)) as
           | TRADE_SWAP[]
           | TRADE_SWAP;
+        console.log("=====================");
+        console.log(event.data);
+        console.log(parsed);
+        console.log("=====================");
 
         // Handle both array and single object just in case
         if (Array.isArray(parsed)) {
@@ -76,6 +80,18 @@
 <!-- STREAM_PAGE -->
 <section>
   <h1>STREAM TRADES</h1>
+  
+  <div>
+    <button on:click={connect} disabled={isConnected}>
+      {isConnected ? "CONNECTED" : "START STREAM"}
+    </button>
+    <br />
+    <button on:click={disconnect} disabled={!isConnected}>STOP STREAM</button>
+    <br />
+    <button on:click={clearMessages} disabled={messages.length === 0}>
+      CLEAR MESSAGES
+    </button>
+  </div>
 
   <div class="messages">
     {#each messages as msg}
@@ -90,18 +106,7 @@
       </div>
     {/each}
   </div>
-
-  <div>
-    <button on:click={connect} disabled={isConnected}>
-      {isConnected ? "CONNECTED" : "START STREAM"}
-    </button>
-    <br />
-    <button on:click={disconnect} disabled={!isConnected}>STOP STREAM</button>
-    <br />
-    <button on:click={clearMessages} disabled={messages.length === 0}>
-      CLEAR MESSAGES
-    </button>
-  </div>
+  
   <br />
 </section>
 
