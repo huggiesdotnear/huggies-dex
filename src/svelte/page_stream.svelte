@@ -29,9 +29,9 @@
 
         // Handle both array and single object just in case
         if (Array.isArray(parsed)) {
-          messages = [...messages, ...parsed];
+          messages = [...parsed, ...messages]; // Add new messages to the beginning
         } else {
-          messages = [...messages, parsed];
+          messages = [parsed, ...messages]; // Add new message to the beginning
         }
       } catch (err) {
         console.error("Failed to parse message", err);
