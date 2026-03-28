@@ -5,6 +5,7 @@
   } from "../../ts/ref/ref_functions";
   import { ArrowDownUp } from "@lucide/svelte";
   import { DEFAULT_REFERRAL_ID } from "../../ts/app_consts";
+  import { checkTxResult, serializeTxResult } from "../../ts/fastintear/tx-utils";
   // ===========================================
   let { pool_id, token_account_ids } = $props();
   let token_in: string = $derived(token_account_ids?.[1]);
@@ -79,6 +80,18 @@
     );
     console.log("================================");
     console.log("swap component swap results", swap_results);
+    console.log("================================");
+    
+    const { ok, txResult, error } = checkTxResult(swap_results);
+
+    if (!ok) {
+      console.error("❌ Transaction failed:", error);
+      console.error("📋 Full result (copyable):", serializeTxResult(swap_results));
+      return;
+    }
+
+    console.log("✅ Transaction succeeded");
+    console.log("📋 Full result (copyable):", serializeTxResult(swap_results));
     console.log("================================");
   }
 </script>
