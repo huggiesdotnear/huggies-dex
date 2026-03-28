@@ -82,7 +82,7 @@
     console.log("swap component swap results", swap_results);
     console.log("================================");
     
-    const { ok, txResult, error } = checkTxResult(swap_results);
+    const { ok, error } = checkTxResult(swap_results);
 
     if (!ok) {
       console.error("❌ Transaction failed:", error);
